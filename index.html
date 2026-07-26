@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Cold Outreach Workspace Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #2b2d42;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Top Navigation Header Styling */
+        .top-nav-bar {
+            background: #ffffff;
+            border-bottom: 1px solid #e1e8ed;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .top-nav-bar h1 {
+            font-size: 1.4rem;
+            color: #1d3557;
+            font-weight: 700;
+        }
+
+        .right-top-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .right-top-options a {
+            text-decoration: none;
+            color: #0f4c81;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .right-top-options a:hover {
+            background: #e1ecf4;
+        }
+
+        /* Master View Layout Grid */
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 460px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1150px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Main Workspace Control Navigation Tabs */
+        .workspace-mode-tabs {
+            grid-column: 1 / -1;
+            display: flex;
+            background: #e4e7eb;
+            padding: 6px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #495057;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #ffffff;
+            color: #0f4c81;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e1e8ed;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .card h2 {
+            color: #1d3557;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f4f6f9;
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #495057;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #0f4c81;
+            background: #ffffff;
+            outline: none;
+        }
+
+        /* Action Controls Buttons Styling */
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-send {
+            background: #0f4c81;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 2;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-send:hover {
+            background: #1d3557;
+        }
+
+        .btn-copy-html {
+            background: #2b9348;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(43, 147, 72, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-copy-html:hover {
+            background: #1b5e20;
+        }
+
+        .btn-bulk {
+            background: #2b9348;
+            box-shadow: 0 4px 12px rgba(43, 147, 72, 0.2);
+        }
+        .btn-bulk:hover {
+            background: #1b5e20;
+        }
+
+        .btn-refresh {
+            background: #e1ecf4;
+            color: #0f4c81;
+            border: 1px solid rgba(15, 76, 129, 0.2);
+            padding: 12px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-edit-toggle {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 12px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-edit-toggle.active {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        /* Simulated Email Application Frame Preview Window */
+        .email-window-frame {
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .email-header-meta {
+            background: #f1f3f4;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .email-header-meta div {
+            margin-bottom: 6px;
+        }
+
+        .email-header-meta strong {
+            color: #5f6368;
+            display: inline-block;
+            width: 75px;
+        }
+
+        .subject-highlight-box {
+            font-size: 1.15rem !important;
+            font-weight: 700;
+            color: #202124;
+        }
+
+        /* Email App Canvas Body Area */
+        .email-canvas-body {
+            padding: 30px;
+            background: #ffffff;
+            max-height: 750px;
+            overflow-y: auto;
+            color: #202124;
+            font-size: 1.05rem;
+        }
+
+        /* Inline Editable State Highlight */
+        .editing-mode [contenteditable="true"] {
+            outline: 2px dashed #0f4c81 !important;
+            background-color: #f8faff !important;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        /* Marketing Banner Card with Image Header */
+        .email-banner-ad {
+            background: linear-gradient(135deg, #0f4c81 0%, #1d3557 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .email-banner-ad img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .email-banner-ad h3 {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+
+        .email-banner-ad p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .email-canvas-body p {
+            margin-bottom: 15px;
+        }
+
+        .blue-hyperlink {
+            color: #0056b3 !important;
+            text-decoration: underline !important;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .bullet-metrics-block {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .bullet-metrics-block li {
+            margin-bottom: 10px;
+        }
+
+        .template-selector-tabs {
+            display: flex;
+            background: #e4e7eb;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: #495057;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #0f4c81;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .hidden-pane {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav-bar">
+        <h1>Recruiter Workspace Hub</h1>
+        <div class="right-top-options">
+            <a href="https://jayalakshmig2507-sys.github.io/JLAKSHMI_PROFILE/#home" target="_blank">View Live Portfolio Website</a>
+            <a href="https://www.linkedin.com/in/jayancimsc/" target="_blank">LinkedIn Profile</a>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: -10px;">
+        <div class="workspace-mode-tabs">
+            <button class="mode-btn active" id="modeSingle" onclick="switchAppMode('single')">Single Targeted Recruiter Outreach</button>
+            <button class="mode-btn" id="modeBulk" onclick="switchAppMode('bulk')">Bulk Recruiter Blast Engine (CSV / List)</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- LEFT CONTROL PANEL INPUT PANES -->
+        <div class="control-panel">
+            
+            <div id="paneSingleInputs">
+                <div class="card">
+                    <h2>Target Recruiter Settings</h2>
+                    <div class="form-group">
+                        <label>Choose Strategic Headline Angle</label>
+                        <select id="headlineStrategy" onchange="updateLivePreviews()">
+                            <option value="roi">Strategic Angle: Best Candidate for ROI</option>
+                            <option value="exp">Strategic Angle: 6+ Years Core Experience</option>
+                            <option value="strengths">Strategic Angle: Core Strengths Highlight</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Recruiter Name</label>
+                        <input type="text" id="recName" value="Alex Smith" oninput="updateLivePreviews()">
+                    </div>
+                    <div class="form-group">
+                        <label>Recruiter Email</label>
+                        <input type="email" id="recEmail" value="recruiter@company.com" oninput="updateLivePreviews()">
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="compName" value="Stripe" oninput="updateLivePreviews()">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Position Title</label>
+                        <input type="text" id="jobTitle" value="Strategy & Operations Analyst" oninput="updateLivePreviews()">
+                    </div>
+                    <div class="form-group">
+                        <label>Company Website Careers Portal</label>
+                        <input type="text" id="compWeb" value="https://www.stripe.com/careers" oninput="updateLivePreviews()">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Weekly Dashboard Sync Inputs</h2>
+                    <div class="form-group">
+                        <label>Weekly Performance Metrics Win 1</label>
+                        <input type="text" id="metric1" value="Optimized Order-to-Cash compliance workflows across EMEA regions, scaling validation performance from 40% up to 98%." oninput="updateLivePreviews()">
+                    </div>
+                    <div class="form-group">
+                        <label>Weekly Performance Metrics Win 2</label>
+                        <input type="text" id="metric2" value="Consolidated multi-tier cross-functional Salesforce datasets and Tableau dashboards, reducing structural data errors by ~90%." oninput="updateLivePreviews()">
+                    </div>
+                </div>
+            </div>
+
+            <div id="paneBulkInputs" class="hidden-pane">
+                <div class="card">
+                    <h2>Bulk Target Pipeline Manager</h2>
+                    <p style="font-size: 0.85rem; color: #6c757d; margin-bottom: 12px;">
+                        Paste your outreach pipeline rows below using comma separation values (`Recruiter Name, Email, Company Name`).
+                    </p>
+                    <div class="form-group">
+                        <label>Outreach Mailing List Lines</label>
+                        <textarea id="bulkCsvData" rows="12" style="font-family: monospace; font-size: 0.85rem;">Alex Smith, alex.smith@stripe.com, Stripe
+Sarah Connor, s.connor@hubspot.com, HubSpot
+David Miller, d.miller@salesforce.com, Salesforce</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bulk Target Position Title</label>
+                        <input type="text" id="bulkJobTitle" value="Strategy & Operations Analyst">
+                    </div>
+                    <div class="form-group">
+                        <label>Bulk Default Headline Angle</label>
+                        <select id="bulkHeadlineStrategy">
+                            <option value="roi">Strategic Angle: Best Candidate for ROI</option>
+                            <option value="exp">Strategic Angle: 6+ Years Core Experience</option>
+                            <option value="strengths">Strategic Angle: Core Strengths Highlight</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: INTERACTIVE EMAIL SIMULATION VIEW CANVAS -->
+        <div class="preview-panel">
+            
+            <div class="template-selector-tabs" id="subTemplateTabs">
+                <button class="tab-btn active" id="tabCold" onclick="switchTemplateMode('cold')">1. Combined Initial Pitch Template</button>
+                <button class="tab-btn" id="tabFollow" onclick="switchTemplateMode('follow')">2. Data-Driven Weekly Follow-Up</button>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn-refresh" id="syncBtn" onclick="updateLivePreviews()">🔄 Reset</button>
+                <button class="btn-edit-toggle" id="toggleEditBtn" onclick="toggleEditDraftMode()">✏️ Edit Draft</button>
+                <button class="btn-copy-html" id="copyHtmlBtn" onclick="copyRichHtmlToClipboard()">📋 Copy Rich Draft with Image</button>
+                <button class="btn-send" id="masterActionBtn" onclick="verifyAndSend()">📧 Open Mail Client</button>
+            </div>
+
+            <!-- Email Application Interface Shell -->
+            <div class="email-window-frame" id="emailWindowFrame">
+                <div class="email-header-meta">
+                    <div><strong>To:</strong> <span id="metaTo" style="color: #1a73e8; font-weight: 600;">recruiter@company.com</span></div>
+                    <div><strong>Subject:</strong> <span id="metaSubject" class="subject-highlight-box" contenteditable="false">Loading Subject Data Structure...</span></div>
+                </div>
+
+                <div class="email-canvas-body" id="fullEmailCanvas">
+                    <!-- Inline Styled Header Banner for HTML Email Compatibility -->
+                    <div class="email-banner-ad" id="bannerAdBlock" style="background: linear-gradient(135deg, #0f4c81 0%, #1d3557 100%); color: #ffffff; text-align: center; padding: 25px 20px; border-radius: 8px; margin-bottom: 25px;">
+                        <img src="https://i.postimg.cc/8c7bQywM/Image-24-04-25-at-6-53-PM.jpg" alt="Jayalakshmi Gangadhar Portrait" style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 3px solid #ffffff; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto;">
+                        <h3 style="font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 4px; font-weight: 800; color: #ffffff;">JAYALAKSHMI GANGADHAR</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.9; color: #ffffff; margin: 0;">Strategy & Operations Analyst | Data & Revenue Lifecycle Governance</p>
+                    </div>
+
+                    <div id="emailMessageBody" contenteditable="false"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentAppMode = 'single';
+        let selectedTemplate = 'cold';
+        let isEditDraftActive = false;
+        
+        const myPortfolio = "https://jayalakshmig2507-sys.github.io/JLAKSHMI_PROFILE/#home";
+        const myLinkedin = "https://www.linkedin.com/in/jayancimsc/";
+
+        function switchAppMode(mode) {
+            currentAppMode = mode;
+            document.getElementById('modeSingle').classList.toggle('active', mode === 'single');
+            document.getElementById('modeBulk').classList.toggle('active', mode === 'bulk');
+            
+            if (mode === 'single') {
+                document.getElementById('paneSingleInputs').classList.remove('hidden-pane');
+                document.getElementById('paneBulkInputs').classList.add('hidden-pane');
+                document.getElementById('subTemplateTabs').classList.remove('hidden-pane');
+                document.getElementById('masterActionBtn').innerText = "📧 Open Mail Client";
+                document.getElementById('masterActionBtn').classList.remove('btn-bulk');
+            } else {
+                document.getElementById('paneSingleInputs').classList.add('hidden-pane');
+                document.getElementById('paneBulkInputs').classList.remove('hidden-pane');
+                document.getElementById('subTemplateTabs').classList.add('hidden-pane');
+                document.getElementById('masterActionBtn').innerText = "🚀 Launch Bulk Queue";
+                document.getElementById('masterActionBtn').classList.add('btn-bulk');
+            }
+            updateLivePreviews();
+        }
+
+        function switchTemplateMode(template) {
+            selectedTemplate = template;
+            document.getElementById('tabCold').classList.toggle('active', template === 'cold');
+            document.getElementById('tabFollow').classList.toggle('active', template === 'follow');
+            updateLivePreviews();
+        }
+
+        function toggleEditDraftMode() {
+            isEditDraftActive = !isEditDraftActive;
+            const frame = document.getElementById('emailWindowFrame');
+            const toggleBtn = document.getElementById('toggleEditBtn');
+            const msgBody = document.getElementById('emailMessageBody');
+            const subjBox = document.getElementById('metaSubject');
+
+            if (isEditDraftActive) {
+                frame.classList.add('editing-mode');
+                msgBody.setAttribute('contenteditable', 'true');
+                subjBox.setAttribute('contenteditable', 'true');
+                toggleBtn.classList.add('active');
+                toggleBtn.innerText = "💾 Save Custom Draft";
+            } else {
+                frame.classList.remove('editing-mode');
+                msgBody.setAttribute('contenteditable', 'false');
+                subjBox.setAttribute('contenteditable', 'false');
+                toggleBtn.classList.remove('active');
+                toggleBtn.innerText = "✏️ Edit Draft";
+            }
+        }
+
+        function updateLivePreviews() {
+            if (isEditDraftActive) toggleEditDraftMode();
+
+            if (currentAppMode === 'bulk') {
+                renderBulkPreviewSample();
+                return;
+            }
+
+            const rName = document.getElementById('recName').value || "Hiring Professional";
+            const rEmail = document.getElementById('recEmail').value || "recruiter@company.com";
+            const cName = document.getElementById('compName').value || "Your Corporate Team";
+            const jTitle = document.getElementById('jobTitle').value || "Operations Analyst Role";
+            const cWeb = document.getElementById('compWeb').value || "Company Portal Website";
+            const strategy = document.getElementById('headlineStrategy').value;
+            const m1 = document.getElementById('metric1').value;
+            const m2 = document.getElementById('metric2').value;
+
+            document.getElementById('metaTo').innerText = rEmail;
+
+            let headlineValueText = "";
+            let subjectLineText = "";
+
+            if (strategy === 'roi') {
+                subjectLineText = `High ROI Candidate // Strategy & Operations Analyst - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">BEST CANDIDATE FOR ROI: MAXIMIZING REVENUE LIFECYCLE EFFICIENCY</strong>`;
+            } else if (strategy === 'exp') {
+                subjectLineText = `Application: Strategy & Operations Analyst (6+ Yrs Exp) - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">EXPERIENCE FOCUS: 6+ YEARS DRIVING OPERATIONAL EXCELLENCE ACROSS EMEA</strong>`;
+            } else {
+                subjectLineText = `Core Strengths Profile: Strategy & Operations Analyst - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">CORE STRENGTHS ALIGNMENT: DATA ANALYTICS & REVENUE LIFECYCLE GOVERNANCE</strong>`;
+            }
+
+            document.getElementById('metaSubject').innerText = subjectLineText;
+
+            if (selectedTemplate === 'cold') {
+                document.getElementById('emailMessageBody').innerHTML = `
+                    <p>Dear ${rName},</p>
+                    <p>${headlineValueText}</p>
+                    <p>I am reaching out to present my core capabilities for the <strong>${jTitle}</strong> position within <strong>${cName}</strong>. After tracking your organizational milestones outlined via your talent infrastructure portal (<a href="${cWeb}" target="_blank" class="blue-hyperlink">${cWeb}</a>), I am confident my background managing multi-tier data structures directly addresses your scaling targets.</p>
+                    <p><strong style="color: #1d3557;">Why I am the strongest high-ROI candidate for your team:</strong></p>
+                    <ul class="bullet-metrics-block" style="margin: 15px 0; padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>6+ Years Driving Operational Excellence Across EMEA:</strong> Spearheaded sales workflow governance at Infoblox and Sify Technologies, boosting operational compliance metrics from <strong style="color: #2b9348;">40% to 98%</strong>, which directly recaptured lost operational hours.</li>
+                        <li style="margin-bottom: 10px;"><strong>Value Proposition (Eliminating Revenue Friction):</strong> Consolidated complex Salesforce CRM architectures and built predictive Tableau dashboards to reduce pipeline error rates by <strong style="color: #2b9348;">~90%</strong>, protecting your bottom-line margin.</li>
+                        <li style="margin-bottom: 10px;"><strong>Technical & Analytical Core Strengths:</strong> Advanced proficiency across Salesforce CPQ, Oracle Fusion, SQL, and Python to eliminate data leaks while finalizing my MSc in Business Management from the National College of Ireland.</li>
+                    </ul>
+                    <p>My live portfolio engine hosts fully verified execution dashboards and analytical case studies:</p>
+                    <p>🔗 <strong>Live Performance Portfolio Link:</strong> <a href="${myPortfolio}" target="_blank" class="blue-hyperlink">${myPortfolio}</a><br>
+                       🔗 <strong>Verified Professional LinkedIn Profile:</strong> <a href="${myLinkedin}" target="_blank" class="blue-hyperlink">${myLinkedin}</a></p>
+                    <p>Could you confirm the best internal contact details to submit my detailed analytical progression logs?</p>
+                    <p>Sincerely,<br><strong>Jayalakshmi Gangadhar</strong><br>Phone: +353 0871861718<br>Email: Jayalakshmi.g.2507@gmail.com</p>
+                `;
+            } else {
+                document.getElementById('metaSubject').innerText = `Data-Driven Progress Follow-Up: ${jTitle} - Jayalakshmi Gangadhar`;
+                document.getElementById('emailMessageBody').innerHTML = `
+                    <p>Dear ${rName},</p>
+                    <p>I hope you are having an excellent week.</p>
+                    <p>Following up on my profile submission for the <strong>${jTitle}</strong> opportunity at <strong>${cName}</strong>, I wanted to share my weekly progression telemetry logs. I maintain an objective, metrics-first tracking habit to showcase exactly how I add visibility into production environments.</p>
+                    <p>Here are my recent metrics updates synced from my profile engine:</p>
+                    <ul class="bullet-metrics-block" style="margin: 15px 0; padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Operational Milestone 1:</strong> ${m1}</li>
+                        <li style="margin-bottom: 10px;"><strong>Operational Milestone 2:</strong> ${m2}</li>
+                    </ul>
+                    <p>My continuous validation projects along with full core components relating to my MSc in Business Management (National College of Ireland) are tracked live on my profile index:</p>
+                    <p>🔗 <strong>Dynamic Metrics Portfolio Link:</strong> <a href="${myPortfolio}" target="_blank" class="blue-hyperlink">${myPortfolio}</a><br>
+                       🔗 <strong>Connect via LinkedIn Networks:</strong> <a href="${myLinkedin}" target="_blank" class="blue-hyperlink">${myLinkedin}</a></p>
+                    <p>I am highly motivated to execute your core targets. I would welcome the chance to schedule a brief call regarding your upcoming operational roadmap timelines.</p>
+                    <p>Warm regards,<br><strong>Jayalakshmi Gangadhar</strong><br>Phone: +353 0871861718<br>Email: Jayalakshmi.g.2507@gmail.com</p>
+                `;
+            }
+        }
+
+        function renderBulkPreviewSample() {
+            const csvLines = document.getElementById('bulkCsvData').value.split('\n');
+            const bulkJob = document.getElementById('bulkJobTitle').value;
+            const strategy = document.getElementById('bulkHeadlineStrategy').value;
+            
+            if(csvLines.length === 0 || csvLines[0].trim() === "") {
+                document.getElementById('emailMessageBody').innerHTML = "<p style='color:red;'>Please input valid data lines inside the bulk text box engine area container.</p>";
+                return;
+            }
+
+            const sampleParts = csvLines[0].split(',');
+            const rName = sampleParts[0] ? sampleParts[0].trim() : "Recruiter Name";
+            const rEmail = sampleParts[1] ? sampleParts[1].trim() : "email@company.com";
+            const cName = sampleParts[2] ? sampleParts[2].trim() : "Target Company";
+
+            document.getElementById('metaTo').innerText = `${rEmail} (+ ${csvLines.length - 1} other contacts listed)`;
+            
+            let headlineValueText = "";
+            let subjectLineText = "";
+
+            if (strategy === 'roi') {
+                subjectLineText = `High ROI Candidate // Strategy & Operations Analyst - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">BEST CANDIDATE FOR ROI: MAXIMIZING REVENUE LIFECYCLE EFFICIENCY</strong>`;
+            } else if (strategy === 'exp') {
+                subjectLineText = `Application: Strategy & Operations Analyst (6+ Yrs Exp) - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">EXPERIENCE FOCUS: 6+ YEARS DRIVING OPERATIONAL EXCELLENCE ACROSS EMEA</strong>`;
+            } else {
+                subjectLineText = `Core Strengths Profile: Strategy & Operations Analyst - Jayalakshmi Gangadhar`;
+                headlineValueText = `<strong style="color: #0f4c81;">CORE STRENGTHS ALIGNMENT: DATA ANALYTICS & REVENUE LIFECYCLE GOVERNANCE</strong>`;
+            }
+
+            document.getElementById('metaSubject').innerText = subjectLineText;
+            
+            document.getElementById('emailMessageBody').innerHTML = `
+                <div style="background:#fff3cd; padding:10px; border-radius:5px; margin-bottom:15px; font-size:0.85rem; border:1px solid #ffeeba; color:#856404;">
+                    <strong>⚙️ BULK ENGINE PREVIEW:</strong> Showing simulated structural generation map for row 1.
+                </div>
+                <p>Dear ${rName},</p>
+                <p>${headlineValueText}</p>
+                <p>I am reaching out to present my core capabilities for the <strong>${bulkJob}</strong> position within <strong>${cName}</strong>. After tracking your organizational milestones, I am confident my background managing multi-tier data structures directly addresses your scaling targets.</p>
+                <p><strong>Why I am the strongest high-ROI candidate for your team:</strong></p>
+                <ul class="bullet-metrics-block" style="margin: 15px 0; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;"><strong>6+ Years Driving Operational Excellence Across EMEA:</strong> Spearheaded sales workflow governance at Infoblox and Sify Technologies, boosting operational compliance metrics from <strong style="color: #2b9348;">40% to 98%</strong>.</li>
+                    <li style="margin-bottom: 10px;"><strong>Value Proposition (Eliminating Revenue Friction):</strong> Consolidated complex Salesforce CRM architectures and built predictive Tableau dashboards to reduce pipeline error rates by <strong style="color: #2b9348;">~90%</strong>.</li>
+                </ul>
+                <p>🔗 <strong>Portfolio Link:</strong> <a href="${myPortfolio}" class="blue-hyperlink">${myPortfolio}</a></p>
+                <p>Sincerely,<br><strong>Jayalakshmi Gangadhar</strong></p>
+            `;
+        }
+
+        async function copyRichHtmlToClipboard() {
+            const canvas = document.getElementById('fullEmailCanvas');
+            
+            try {
+                const type = 'text/html';
+                const blob = new Blob([canvas.innerHTML], { type });
+                const data = [new ClipboardItem({ [type]: blob })];
+                await navigator.clipboard.write(data);
+                
+                const copyBtn = document.getElementById('copyHtmlBtn');
+                const oldText = copyBtn.innerText;
+                copyBtn.innerText = "✅ Copied with Image & Color!";
+                copyBtn.style.background = "#0f4c81";
+                
+                setTimeout(() => {
+                    copyBtn.innerText = oldText;
+                    copyBtn.style.background = "#2b9348";
+                }, 2500);
+
+                alert("✨ Draft Copied with Image & Styling!\n\nYour mail app will open next. Simply click into the email draft window and press Ctrl+V (or Cmd+V) to paste the complete image banner, layout, colors, and bullet points directly!");
+            } catch (err) {
+                alert("Please select and copy the preview text manually if your browser restricts automated clipboard actions.");
+            }
+        }
+
+        async function verifyAndSend() {
+            if (currentAppMode === 'single') {
+                const rEmail = document.getElementById('recEmail').value;
+                const sub = document.getElementById('metaSubject').innerText;
+                
+                // Copy rich draft to clipboard first before opening client
+                await copyRichHtmlToClipboard();
+
+                const mailtoUrl = `mailto:${encodeURIComponent(rEmail)}?subject=${encodeURIComponent(sub)}`;
+                window.location.href = mailtoUrl;
+            } else {
+                const csvLines = document.getElementById('bulkCsvData').value.split('\n');
+                const cleanRows = csvLines.filter(row => row.trim() !== "" && row.includes(','));
+                
+                if(cleanRows.length === 0) {
+                    alert("Error: No valid pipeline rows detected. Ensure layout follows 'Name, Email, Company' formatting.");
+                    return;
+                }
+
+                await copyRichHtmlToClipboard();
+
+                const subText = document.getElementById('metaSubject').innerText;
+                cleanRows.forEach((row, index) => {
+                    setTimeout(() => {
+                        const parts = row.split(',');
+                        const email = parts[1].trim();
+                        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subText)}`;
+                    }, index * 1200);
+                });
+            }
+        }
+
+        // Initialize view on page load
+        updateLivePreviews();
+    </script>
+</body>
+</html>
